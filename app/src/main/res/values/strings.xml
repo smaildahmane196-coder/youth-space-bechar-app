@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">دليل المرافق - بشار</string>
+    <string name="brand_credit">تصميم وتطوير فريق Youth Space</string>
+    <string name="brand_subtitle">دليل المرافق الشبانية والرياضية بولاية بشار</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_facilities">المرافق</string>
+    <string name="nav_courses">الدورات</string>
+    <string name="nav_bookings">الحجوزات</string>
+
+    <!-- Hero & Filters -->
+    <string name="hero_badge">ولاية بشار • الجزائر</string>
+    <string name="hero_title">دليل المرافق الشبانية والرياضية</string>
+    <string name="hero_description">استكشف 28 مرفقاً عمومياً عبر بلديات ولاية بشار، وتصفح معرض دورات Techouse، واحجز مرفقك بكل سهولة.</string>
+    <string name="stat_facilities_label">مرفق عمومي</string>
+    <string name="stat_domains_label">مجالات متنوعة</string>
+    <string name="stat_courses_label">دورات منجزة</string>
+    <string name="search_placeholder">ابحث عن مرفق، بلدية أو تخصص...</string>
+    <string name="filter_all">الكل</string>
+    <string name="filter_multipurpose">متعدد الأغراض</string>
+    <string name="filter_sports">رياضة</string>
+    <string name="filter_scientific">علمي وتعليمي</string>
+    <string name="filter_tourism">سياحة وإيواء</string>
+    <string name="empty_search_title">لا توجد نتائج مطابقة</string>
+    <string name="empty_search_subtitle">جرّب البحث باسم بلدية أخرى أو غيّر التصنيف المختار.</string>
+    <string name="reset_filters">إعادة ضبط البحث</string>
+
+    <!-- Facility Detail -->
+    <string name="facility_about">نبذة عن المرفق</string>
+    <string name="facility_amenities">التجهيزات والفضاءات المتوفرة</string>
+    <string name="facility_hours">أوقات العمل</string>
+    <string name="facility_capacity">الطاقة الاستيعابية</string>
+    <string name="facility_contact">معلومات التواصل والموقع</string>
+    <string name="action_call">اتصال</string>
+    <string name="action_email">بريد</string>
+    <string name="action_maps">الخريطة</string>
+    <string name="action_facebook">فيسبوك</string>
+    <string name="action_instagram">إنستغرام</string>
+    <string name="action_book_facility">حجز هذا المرفق</string>
+    <string name="intent_error_message">لا يوجد تطبيق متاح على الجهاز لفتح هذا الرابط.</string>
+    <string name="close">إغلاق</string>
+
+    <!-- Techouse Courses Gallery -->
+    <string name="courses_badge">معرض الأعمال والصور • Techouse</string>
+    <string name="courses_hero_title">معرض دورات Techouse بشار</string>
+    <string name="courses_hero_subtitle">توثيق حصري لمخرجات الشباب وإنجازات الورشات التقنية والإبداعية التي نظمها فريق Youth Space.</string>
+    <string name="courses_showcase_note">للعرض والتوثيق فقط</string>
+    <string name="course_work_summary">ملخص الأعمال المنجزة</string>
+    <string name="course_gallery_hint">اضغط على أي صورة للتكبير والمعاينة الكاملة</string>
+    <string name="lightbox_close">إغلاق المعاينة</string>
+    <string name="lightbox_zoom_hint">اسحب أو استخدم إصبعين للتكبير • نقر مزدوج لإعادة الضبط</string>
+
+    <!-- Bookings -->
+    <string name="bookings_title">إدارة الحجوزات</string>
+    <string name="bookings_subtitle">تُحفظ جميع حجوزاتك محلياً على جهازك وتُحدّث فوراً.</string>
+    <string name="bookings_active_count">حجز نشط</string>
+    <string name="bookings_add_new">حجز جديد</string>
+    <string name="bookings_empty_title">لا توجد حجوزات حالياً</string>
+    <string name="bookings_empty_subtitle">اضغط على زر \"حجز جديد\" أو اختر مرفقاً من الدليل لإضافة أول حجز لك.</string>
+    <string name="booking_status_confirmed">مؤكد محلياً</string>
+    <string name="booking_cancel">إلغاء الحجز</string>
+    <string name="booking_cancel_dialog_title">تأكيد إلغاء الحجز</string>
+    <string name="booking_cancel_dialog_body">هل أنت متأكد من رغبتك في حذف هذا الحجز؟ لا يمكن التراجع عن هذا الإجراء.</string>
+    <string name="confirm">تأكيد الحذف</string>
+    <string name="cancel">تراجع</string>
+
+    <!-- Booking Form -->
+    <string name="form_title">طلب حجز مرفق</string>
+    <string name="form_subtitle">أدخل بياناتك لاختيار الموعد المناسب وحفظ الحجز محلياً.</string>
+    <string name="form_facility_label">المرفق المطلوب</string>
+    <string name="form_full_name_label">الاسم الكامل</string>
+    <string name="form_email_label">البريد الإلكتروني</string>
+    <string name="form_phone_label">رقم الهاتف</string>
+    <string name="form_date_label">التاريخ (YYYY-MM-DD)</string>
+    <string name="form_time_label">الوقت (HH:mm)</string>
+    <string name="form_submit">تأكيد الحجز</string>
+    <string name="form_error_facility">يرجى اختيار المرفق</string>
+    <string name="form_error_name">يرجى إدخال الاسم الكامل</string>
+    <string name="form_error_email">يرجى إدخال بريد إلكتروني صحيح</string>
+    <string name="form_error_phone">يرجى إدخال رقم هاتف صحيح</string>
+    <string name="form_error_date">يرجى تحديد تاريخ الحجز</string>
+    <string name="form_error_time">يرجى تحديد وقت الحجز</string>
+    <string name="booking_saved_toast">تم حفظ الحجز بنجاح</string>
+    <string name="booking_deleted_toast">تم حذف الحجز بنجاح</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_youth_space_logo">شعار فريق Youth Space</string>
+    <string name="cd_hero_banner">بانر المرافق الشبانية والرياضية بولاية بشار</string>
+    <string name="cd_clear_search">مسح البحث</string>
+    <string name="cd_facility_image">صورة المرفق</string>
+    <string name="cd_course_photo">صورة توثيقية للدورة</string>
+    <string name="cd_delete_booking">حذف الحجز</string>
+</resources>

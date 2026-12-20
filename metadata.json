@@ -1,0 +1,6 @@
+{
+  "name": "دليل المرافق - بشار",
+  "description": "دليل المرافق الشبانية والرياضية بولاية بشار مع معرض دورات Techouse وحجز المرافق - تصميم وتطوير فريق Youth Space",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
