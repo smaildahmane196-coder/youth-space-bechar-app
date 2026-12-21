@@ -25,10 +25,14 @@ jobs:
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
-
+        
       - name: Build Debug APK
-        run: ./gradlew assembleDebug --stacktrace
-
+        run:./gradlew assembleDebug --console=plain > build.log 2>&1 || {
+            echo "=== ERRORS ==="
+            grep -nE "^e: |error:|What went wrong|Execution failed|Could not|Caused by:" build.log | head -30
+            exit 1
+          }
+      
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
