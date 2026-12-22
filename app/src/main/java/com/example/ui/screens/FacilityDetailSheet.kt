@@ -78,7 +78,7 @@ fun FacilityDetailSheet(
     val hasFacebook = facility.facebookUrl.isNotBlank()
     val hasInstagram = facility.instagramUrl.isNotBlank()
     val hasEmail = facility.email.isNotBlank()
-    val hasPhone = facility.phone.isNotBlank()
+    val hasPhone = facility.hasRealPhone()
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,

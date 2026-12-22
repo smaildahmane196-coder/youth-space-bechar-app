@@ -1,25 +1,31 @@
 package com.example.data.model
 
+import android.net.Uri
 import androidx.annotation.DrawableRes
 import com.example.R
 
-enum class FacilityDomain(val labelAr: String) {
-    ALL("الكل"),
-    MULTIPURPOSE("متعدد الأغراض"),
-    SPORTS("رياضة"),
-    SCIENTIFIC("علمي وتعليمي"),
-    TOURISM("سياحة وإيواء")
+enum class FacilityDomain(val labelAr: String, val labelEn: String) {
+    ALL("الكل", "All"),
+    MULTIPURPOSE("متعدد الأغراض", "Multipurpose"),
+    SPORTS("رياضة", "Sports"),
+    SCIENTIFIC("علمي وتعليمي", "Scientific"),
+    TOURISM("سياحة وإيواء", "Hostels");
+
+    fun label(isEnglish: Boolean): String = if (isEnglish) labelEn else labelAr
 }
 
 enum class FacilityVisualCategory(
     @DrawableRes val imageRes: Int,
-    val badgeLabel: String
+    val badgeLabel: String,
+    val badgeLabelEn: String
 ) {
-    SPORTS_COMPLEX(R.drawable.img_facility_sports, "مركب رياضي"),
-    YOUTH_CENTER(R.drawable.img_facility_youth_center, "دار شباب"),
-    ACTIVITY_HALL(R.drawable.img_facility_youth_center, "قاعة نشاطات"),
-    SCIENTIFIC_SPACE(R.drawable.img_facility_youth_center, "مركز علمي"),
-    HOSTEL_CAMP(R.drawable.img_facility_oasis_camp, "بيت شباب")
+    SPORTS_COMPLEX(R.drawable.img_facility_sports, "مركب رياضي", "Sports Complex"),
+    YOUTH_CENTER(R.drawable.img_facility_youth_center, "دار شباب", "Youth Center"),
+    ACTIVITY_HALL(R.drawable.img_facility_youth_center, "قاعة نشاطات", "Activity Hall"),
+    SCIENTIFIC_SPACE(R.drawable.img_facility_youth_center, "مركز علمي", "Scientific Center"),
+    HOSTEL_CAMP(R.drawable.img_facility_oasis_camp, "بيت شباب", "Youth Hostel");
+
+    fun label(isEnglish: Boolean): String = if (isEnglish) badgeLabelEn else badgeLabel
 }
 
 data class Facility(
@@ -39,7 +45,7 @@ data class Facility(
     val mapsUrl: String
 ) {
     fun resolvedMapsUri(): String =
-        mapsUrl.ifBlank { "geo:0,0?q=${name} بشار الجزائر" }
+        mapsUrl.ifBlank { "geo:0,0?q=${Uri.encode("$name بشار الجزائر")}" }
 
     fun hasRealPhone(): Boolean = phone.isNotBlank() && phone != "1111" && phone != "11111"
 }

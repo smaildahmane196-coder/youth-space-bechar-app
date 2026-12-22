@@ -25,9 +25,16 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 enum class MainTab {
+    HOME,
     FACILITIES,
     COURSES,
-    BOOKINGS
+    BOOKINGS,
+    ACCOUNT
+}
+
+enum class AppLanguage {
+    AR,
+    EN
 }
 
 data class BookingFormState(
@@ -50,12 +57,18 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val database = AppDatabase.getInstance(application)
     private val bookingRepository = BookingRepository(application, database.bookingDao())
+    private val uiPrefs = application.getSharedPreferences("bechar_ui_prefs", android.content.Context.MODE_PRIVATE)
 
     val allFacilities: List<Facility> = BecharFacilitiesData.allFacilities
     val techouseCourses: List<TechouseCourse> = TechouseCoursesData.courses
 
-    private val _selectedTab = MutableStateFlow(MainTab.FACILITIES)
+    private val _selectedTab = MutableStateFlow(MainTab.HOME)
     val selectedTab: StateFlow<MainTab> = _selectedTab.asStateFlow()
+
+    private val _language = MutableStateFlow(
+        if (uiPrefs.getString("app_lang", "AR") == "EN") AppLanguage.EN else AppLanguage.AR
+    )
+    val language: StateFlow<AppLanguage> = _language.asStateFlow()
 
     private val _searchQuery = MutableStateFlow("")
     val searchQuery: StateFlow<String> = _searchQuery.asStateFlow()
@@ -84,10 +97,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             val matchesDomain = domain == FacilityDomain.ALL || facility.domain == domain
             val matchesQuery = normalized.isEmpty() ||
                 facility.name.lowercase().contains(normalized) ||
+                facility.nameEn.lowercase().contains(normalized) ||
                 facility.subtype.lowercase().contains(normalized) ||
                 facility.municipality.lowercase().contains(normalized) ||
                 facility.description.lowercase().contains(normalized) ||
-                facility.domain.labelAr.lowercase().contains(normalized)
+                facility.domain.labelAr.lowercase().contains(normalized) ||
+                facility.domain.labelEn.lowercase().contains(normalized)
             matchesDomain && matchesQuery
         }
     }.stateIn(
@@ -118,6 +133,16 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun selectTab(tab: MainTab) {
         _selectedTab.value = tab
+    }
+
+    fun setLanguage(lang: AppLanguage) {
+        _language.value = lang
+        uiPrefs.edit().putString("app_lang", lang.name).apply()
+    }
+
+    fun openDomainFromHome(domain: FacilityDomain) {
+        _selectedDomain.value = domain
+        _selectedTab.value = MainTab.FACILITIES
     }
 
     fun updateSearchQuery(query: String) {

@@ -92,13 +92,14 @@ fun FacilitiesScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .testTag("facilities_list"),
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+            contentPadding = PaddingValues(
+                start = 16.dp,
+                end = 16.dp,
+                top = 8.dp,
+                bottom = 112.dp
+            ),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            item(key = "hero") {
-                FacilitiesHeroBanner(totalFacilityCount = totalFacilityCount)
-            }
-
             item(key = "search") {
                 OutlinedTextField(
                     value = searchQuery,
@@ -137,9 +138,9 @@ fun FacilitiesScreen(
                     shape = RoundedCornerShape(16.dp),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedContainerColor = CardWhite,
-                        unfocusedContainerColor = CardWhite,
+                        unfocusedContainerColor = Color(0xFFF6FAF8),
                         focusedBorderColor = EmeraldPrimary,
-                        unfocusedBorderColor = MaterialTheme.colorScheme.outline
+                        unfocusedBorderColor = Color(0xFFDCE5DF)
                     )
                 )
             }
@@ -249,155 +250,6 @@ fun FacilitiesScreen(
             item(key = "footer") {
                 YouthSpaceFooterBadge()
             }
-        }
-    }
-}
-
-@Composable
-private fun FacilitiesHeroBanner(totalFacilityCount: Int) {
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .testTag("hero_banner_card"),
-        shape = RoundedCornerShape(20.dp),
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
-        colors = CardDefaults.cardColors(containerColor = EmeraldDark)
-    ) {
-        Box(modifier = Modifier.fillMaxWidth()) {
-            Image(
-                painter = painterResource(id = R.drawable.img_hero_bechar_youth),
-                contentDescription = stringResource(R.string.cd_hero_banner),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(215.dp),
-                contentScale = ContentScale.Crop
-            )
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(215.dp)
-                    .background(
-                        Brush.verticalGradient(
-                            colors = listOf(
-                                EmeraldDark.copy(alpha = 0.35f),
-                                EmeraldDark.copy(alpha = 0.72f),
-                                EmeraldDark.copy(alpha = 0.94f)
-                            )
-                        )
-                    )
-            )
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Surface(
-                        shape = RoundedCornerShape(50),
-                        color = DesertGold.copy(alpha = 0.94f)
-                    ) {
-                        Text(
-                            text = stringResource(R.string.hero_badge),
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = Color(0xFF2B1A00),
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-                        )
-                    }
-                    Surface(
-                        shape = CircleShape,
-                        color = Color.White,
-                        shadowElevation = 3.dp
-                    ) {
-                        Image(
-                            painter = painterResource(id = R.drawable.img_bechar_emblem),
-                            contentDescription = stringResource(R.string.cd_youth_space_logo),
-                            modifier = Modifier
-                                .size(50.dp)
-                                .padding(3.dp)
-                                .clip(CircleShape),
-                            contentScale = ContentScale.Fit
-                        )
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(6.dp))
-
-                Text(
-                    text = stringResource(R.string.hero_title),
-                    style = MaterialTheme.typography.headlineSmall.copy(
-                        fontWeight = FontWeight.ExtraBold,
-                        fontSize = 20.sp
-                    ),
-                    color = Color.White
-                )
-                Text(
-                    text = stringResource(R.string.hero_description),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = Color.White.copy(alpha = 0.90f),
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
-
-                Spacer(modifier = Modifier.height(2.dp))
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    HeroStatPill(
-                        value = "$totalFacilityCount",
-                        label = stringResource(R.string.stat_facilities_label),
-                        modifier = Modifier.weight(1f)
-                    )
-                    HeroStatPill(
-                        value = "4",
-                        label = stringResource(R.string.stat_domains_label),
-                        modifier = Modifier.weight(1f)
-                    )
-                    HeroStatPill(
-                        value = "4",
-                        label = stringResource(R.string.stat_courses_label),
-                        modifier = Modifier.weight(1f)
-                    )
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun HeroStatPill(
-    value: String,
-    label: String,
-    modifier: Modifier = Modifier
-) {
-    Surface(
-        modifier = modifier,
-        shape = RoundedCornerShape(12.dp),
-        color = Color.White.copy(alpha = 0.16f),
-        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.22f))
-    ) {
-        Column(
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Text(
-                text = value,
-                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold),
-                color = DesertGold
-            )
-            Text(
-                text = label,
-                style = MaterialTheme.typography.labelSmall,
-                color = Color.White,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
         }
     }
 }

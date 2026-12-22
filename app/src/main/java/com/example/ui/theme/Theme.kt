@@ -47,9 +47,10 @@ val AppShapes = Shapes(
 
 @Composable
 fun BecharFacilitiesTheme(
+    layoutDirection: LayoutDirection = LayoutDirection.Rtl,
     content: @Composable () -> Unit
 ) {
-    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+    CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
         MaterialTheme(
             colorScheme = LightColorScheme,
             typography = AppTypography,
